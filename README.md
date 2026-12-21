@@ -1,5 +1,7 @@
 # E-Commerce Platform
 
+![CI](https://github.com/kndrtsv/ci-cd-test/actions/workflows/ci.yml/badge.svg)
+
 ## Overview
 This is a full-stack e-commerce platform that allows users to register, log in, add products to their cart, and place orders. The application consists of:
 - A **frontend** built with React and TypeScript.
