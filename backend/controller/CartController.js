@@ -38,7 +38,7 @@ const updateCart = async (req, res, next) => {
     const cartItem = await CartModel.findByIdAndUpdate(
       req.params.id,
       { quantity },
-      { new: true }
+      { returnDocument: "after" }
     );
 
     if (!cartItem) {

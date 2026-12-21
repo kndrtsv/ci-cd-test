@@ -41,9 +41,47 @@ jobs:
           npm ci
           npm audit --audit-level=critical
 
+  unit:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Run unit tests with coverage gate (>= 80%)
+        run: npm run test:coverage
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: backend-coverage
+          path: backend/coverage/
+          retention-days: 14
+
+  integration:
+    name: Integration tests
+    needs: [unit]
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Run integration tests (Supertest + mongodb-memory-server)
+        run: npm run test:integration
+
   e2e:
     name: E2E (Playwright)
-    needs: [lint, security]
+    needs: [lint, security, unit, integration]
     runs-on: ubuntu-latest
     services:
       mongodb:
