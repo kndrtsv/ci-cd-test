@@ -14,11 +14,11 @@ api.interceptors.request.use((config) => {
   return Promise.reject(error);
 });
 
-export const signup = async (userData:any) => {
+export const signup = async (userData: unknown) => {
     return await api.post("/users/register", userData);
   };
 
-export const login = async (credentials:any) => {
+export const login = async (credentials: unknown) => {
   return await api.post("/users/login", credentials);
 };
 
@@ -27,11 +27,11 @@ export const getProducts = async () => {
 };
 
 
-export const getProductById = async (id:any) => {
+export const getProductById = async (id: string) => {
   return await api.get(`/products/${id}`);
 };
 
-export const addToCart = async (cartItems:any) => {
+export const addToCart = async (cartItems: unknown) => {
   return await api.post("/cart/add", cartItems);
 };
 
@@ -39,13 +39,13 @@ export const getCartItems = async () => {
   return await api.get("/cart");
 };
 
-export const deleteCartItem = async (itemId:any) => {
+export const deleteCartItem = async (itemId: string) => {
   return await api.delete(`/cart/remove/${itemId}`);
 };
 
 
 
-export const createOrder = async (orderData:any) => {
+export const createOrder = async (orderData: unknown) => {
   return await api.post("/orders/create", orderData);
 };
 

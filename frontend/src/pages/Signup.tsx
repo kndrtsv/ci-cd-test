@@ -17,8 +17,11 @@ const Signup = () => {
       const response = await signup({ fullName, email, password });
       toast.success(response.data.message);
       setTimeout(() => navigate("/login"), 2000);
-    } catch (error: any) {
-      toast.error(error?.response?.data?.message || "An unexpected error occurred");
+    } catch (error: unknown) {
+      const message = (
+        error as { response?: { data?: { message?: string } } }
+      )?.response?.data?.message;
+      toast.error(message || "An unexpected error occurred");
     }
   };
 
