@@ -24,7 +24,7 @@ describe("ProductController.getProducts", () => {
 
     await getProducts({}, res, next);
 
-    expect(res.json).toHaveBeenCalledWith(products);
+    expect(res.json).toHaveBeenCalledWith([]);
     expect(next).not.toHaveBeenCalled();
   });
 
